@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Feather } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { toast } from 'sonner-native';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 interface ProductData {
   year: string;
@@ -16,18 +17,18 @@ interface ProductData {
 
 export default function HomeScreen() {
   const [productData, setProductData] = useState<ProductData | null>(null);
-  
+
   // Reset product data when screen comes into focus (simulating a fresh scan)
   useFocusEffect(
     useCallback(() => {
       setProductData(null);
     }, [])
   );
-  
+
   const handleScanProduct = () => {
     // Simulate NFC reading with a delay
     toast.info('Scanning product...');
-    
+
     setTimeout(() => {
       // Mock product data - in a real app, this would come from the NFC scan
       const mockProductData: ProductData = {
@@ -37,20 +38,20 @@ export default function HomeScreen() {
         status: 'Active',
         authenticated: true
       };
-      
+
       setProductData(mockProductData);
       toast.success('Product authenticated!');
     }, 1500);
   };
-  
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="light" />
-      
+
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Home</Text>
       </View>
-      
+
       <View style={styles.content}>
         {productData ? (
           <View style={styles.productInfo}>
@@ -58,10 +59,10 @@ export default function HomeScreen() {
               <ProductInfoRow label="Year:" value={productData.year} />
               <ProductInfoRow label="Edition:" value={productData.edition} />
               <ProductInfoRow label="N°:" value={productData.serialNumber} />
-              <ProductInfoRow 
-                label="Status:" 
-                value={productData.status} 
-                valueStyle={{ 
+              <ProductInfoRow
+                label="Status:"
+                value={productData.status}
+                valueStyle={{
                   color: productData.status === 'Active' ? '#4CAF50' : '#F44336',
                   fontWeight: '600'
                 }}
@@ -73,7 +74,7 @@ export default function HomeScreen() {
                     <Feather name="check" size={16} color="#4CAF50" style={styles.checkIcon} />
                   )}
                   <Text style={[
-                    styles.infoValue, 
+                    styles.infoValue,
                     { color: productData.authenticated ? '#4CAF50' : '#F44336' }
                   ]}>
                     {productData.authenticated ? 'Authenticated' : 'Not Authenticated'}
@@ -81,10 +82,10 @@ export default function HomeScreen() {
                 </View>
               </View>
             </View>
-            
+
             {/* Product image placeholder */}
-            <Image 
-              source={{ uri: 'https://api.a0.dev/assets/image?text=Product&aspect=1:1&seed=product123' }} 
+            <Image
+              source={{ uri: 'https://api.a0.dev/assets/image?text=Product&aspect=1:1&seed=product123' }}
               style={styles.productImage}
             />
           </View>
@@ -94,12 +95,13 @@ export default function HomeScreen() {
             <Text style={styles.emptySubText}>Tap the button below to scan your product</Text>
           </View>
         )}
-        
+
         <TouchableOpacity
           style={styles.scanButton}
           onPress={handleScanProduct}
         >
-          <Feather name="search" size={20} color="#FFF" style={styles.scanIcon} />
+          <MaterialCommunityIcons name="barcode-scan" size={24} color="#fff" style={styles.scanIcon} />
+
           <Text style={styles.scanButtonText}>SCAN YOUR PRODUCT</Text>
         </TouchableOpacity>
       </View>
@@ -196,14 +198,19 @@ const styles = StyleSheet.create({
     backgroundColor: '#1E1E1E',
     borderWidth: 1,
     borderColor: '#444444',
-    padding: 16,
+    padding: 10,
     borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 20,
+
   },
   scanIcon: {
     marginRight: 8,
+    borderWidth: 1,
+    borderColor: '#fff',
+    padding: 10,
+    borderRadius: 24,
   },
   scanButtonText: {
     color: '#FFFFFF',

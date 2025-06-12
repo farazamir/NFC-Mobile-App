@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "VLAPEL",
+    "slug": "vlapel",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/v-lapel.png",
+    "scheme": "vlapel",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.vlapel.app",
+
+      "infoPlist": {
+        "NFCReaderUsageDescription": "Allow VLAPEL to use NFC to scan and verify your products.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "entitlements": {
+        "com.apple.developer.nfc.readersession.formats": [
+          "NDEF",
+          "TAG",
+          "NDEF",
+          "TAG"
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/v-lapel.png",
+        "backgroundColor": "#000000"
+      },
+      "permissions": ["android.permission.NFC", "android.permission.INTERNET"],
+      "package": "com.vlapel.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/v-lapel.png"
+    },
+    "plugins": [],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "96b379be-ff2d-405a-99ec-2722faa03aba"
+      }
+    },
+    "owner": "cybernef"
+  }
+}

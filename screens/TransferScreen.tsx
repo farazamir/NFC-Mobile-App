@@ -256,12 +256,14 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   productCard: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.1)',
     borderRadius: 12,
     marginBottom: 16,
     padding: 16,
     flexDirection: 'row',
     alignItems: 'center',
+    borderWidth:1,
+    borderColor:'#555'
   },
   productImage: {
     width: 60,

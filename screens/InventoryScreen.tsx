@@ -3,7 +3,8 @@ import { View, Text, StyleSheet, FlatList, Image, TouchableOpacity, Dimensions }
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
-import { Feather } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 // Mock data for the inventory
 const mockInventoryData = [
@@ -58,20 +59,17 @@ export default function InventoryScreen() {
     >
       <View style={styles.imageContainer}>
         <Image source={{ uri: item.imageUrl }} style={styles.productImage} />
-        <View style={[
-          styles.statusIndicator, 
-          { backgroundColor: item.status === 'Active' ? '#4CAF50' : '#F44336' }
-        ]} />
+        {item.status === 'Active' ?
+          <View style={styles.statusIndicator} >
+            <MaterialCommunityIcons name="checkbox-marked-circle" size={24} color="green" />
+            {/* <Ionicons name="checkmark-circle" color='#4CAF50' size={24} /> */}
+          </View>
+          : null}
       </View>
       <View style={styles.productInfo}>
         <Text style={styles.editionText}>{`Edition: ${item.edition}`}</Text>
-        <Text style={styles.serialText}>{`N°: ${item.serialNumber}`}</Text>
-        <Text style={[
-          styles.statusText,
-          { color: item.status === 'Active' ? '#4CAF50' : '#F44336' }
-        ]}>
-          {`Status: ${item.status}`}
-        </Text>
+        <Text style={styles.serialText}>{`No: ${item.serialNumber}`}</Text>
+
       </View>
     </TouchableOpacity>
   );
@@ -79,11 +77,11 @@ export default function InventoryScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="light" />
-      
+
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Inventory</Text>
       </View>
-      
+
       {mockInventoryData.length > 0 ? (
         <FlatList
           data={mockInventoryData}
@@ -142,8 +140,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 10,
     right: 10,
-    width: 10,
-    height: 10,
+    // width: 10,
+    // height: 10,
     borderRadius: 5,
   },
   productInfo: {

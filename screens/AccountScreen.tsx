@@ -1,9 +1,9 @@
 import React from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  TouchableOpacity, 
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
   Image,
   ScrollView,
   Alert
@@ -35,8 +35,8 @@ export default function AccountScreen() {
       'Are you sure you want to log out?',
       [
         { text: 'Cancel', style: 'cancel' },
-        { 
-          text: 'Logout', 
+        {
+          text: 'Logout',
           style: 'destructive',
           onPress: () => navigation.navigate('Welcome' as never)
         }
@@ -56,15 +56,15 @@ export default function AccountScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="light" />
-      
+
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Account</Text>
       </View>
-      
+
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.profileSection}>
-          <Image 
-            source={{ uri: userData.profileImage }} 
+          <Image
+            source={{ uri: userData.profileImage }}
             style={styles.profileImage}
           />
           <Text style={styles.userName}>{userData.name}</Text>
@@ -73,45 +73,45 @@ export default function AccountScreen() {
 
         <View style={styles.menuSection}>
           {/* My Products */}
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.menuItem}
             onPress={() => handleNavigation('Inventory')}
           >
             <View style={styles.menuIconContainer}>
-              <Feather name="box" size={20} color="#FFFFFF" />
+              <Feather name="box" size={28} color="#FFFFFF" />
             </View>
             <Text style={styles.menuText}>My Products</Text>
           </TouchableOpacity>
-          
+
           {/* Transfer History */}
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.menuItem}
             onPress={() => Alert.alert('Transfer History', 'This feature will be available in the next update.')}
           >
             <View style={styles.menuIconContainer}>
-              <Feather name="clock" size={20} color="#FFFFFF" />
+              <Feather name="clock" size={28} color="#FFFFFF" />
             </View>
             <Text style={styles.menuText}>Transfer History</Text>
           </TouchableOpacity>
-          
+
           {/* Edit Profile */}
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.menuItem}
             onPress={handleEditProfile}
           >
             <View style={styles.menuIconContainer}>
-              <Feather name="edit-2" size={20} color="#FFFFFF" />
+              <Feather name="edit-2" size={28} color="#FFFFFF" />
             </View>
             <Text style={styles.menuText}>Edit Profile</Text>
           </TouchableOpacity>
-          
+
           {/* Log Out */}
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.menuItem}
             onPress={handleLogout}
           >
             <View style={styles.menuIconContainer}>
-              <Feather name="log-out" size={20} color="#FFFFFF" />
+              <Feather name="log-out" size={28} color="#FFFFFF" />
             </View>
             <Text style={styles.menuText}>Log Out</Text>
           </TouchableOpacity>
@@ -169,18 +169,28 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 8,
     marginBottom: 24,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: 5
   },
   menuItem: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     alignItems: 'center',
     paddingVertical: 16,
     paddingHorizontal: 16,
+    justifyContent: 'center',
+    width: "45%",
+    borderWidth:1,
+    borderColor:"#555",
+    gap:5
+
   },
   menuIconContainer: {
-    width: 40,
-    height: 40,
+    width: 50,
+    height: 50,
     borderRadius: 20,
-    backgroundColor: 'rgba(255,255,255,0.1)',
+    backgroundColor: 'rgba(255,255,255,0.01)',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 16,

@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Image, TouchableOpacity, Pressable, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { Feather } from '@expo/vector-icons';
+import { AntDesign, Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 
 export default function WelcomeScreen() {
@@ -26,54 +26,57 @@ export default function WelcomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="light" />
-      
+
       <View style={styles.content}>
         {/* Logo area */}
         <View style={styles.logoContainer}>
-          <Image 
-            source={{ uri: 'https://api.a0.dev/assets/image?text=VLORE+Logo&aspect=1:1&seed=12345' }}
-            style={styles.logo} 
+          <Image
+            source={require("/assets/v-lapel.svg")}
+            style={styles.logo}
           />
-          <Text style={styles.tagline}>WELCOME TO THE PHYGITAL ERA</Text>
+          <Text style={styles.tagline}>Enter the vlore system</Text>
         </View>
-        
+
         {/* Sign-in buttons */}
         <View style={styles.signInContainer}>
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.signInButton}
             onPress={() => handleSignIn('Apple')}
           >
-            <Feather name="apple" size={20} color="#FFFFFF" />
+            <AntDesign name="apple1" size={20} color="#FFFFFF" />
             <Text style={styles.signInText}>SIGN IN WITH APPLE</Text>
           </TouchableOpacity>
-          
-          <TouchableOpacity 
+
+          <TouchableOpacity
             style={styles.signInButton}
             onPress={() => handleSignIn('Google')}
           >
-            <Feather name="chrome" size={20} color="#FFFFFF" />
+            <AntDesign name="google" size={20} color="#FFFFFF" />
             <Text style={styles.signInText}>SIGN IN WITH GOOGLE</Text>
           </TouchableOpacity>
-          
-          <TouchableOpacity 
+
+          <TouchableOpacity
             style={styles.signInButton}
             onPress={() => handleSignIn('X')}
           >
-            <Feather name="twitter" size={20} color="#FFFFFF" />
+            <AntDesign name="twitter" size={20} color="#FFFFFF" />
             <Text style={styles.signInText}>SIGN IN WITH X</Text>
           </TouchableOpacity>
         </View>
-        
+
         {/* Terms and Privacy */}
         <View style={styles.termsContainer}>
-          <Text style={styles.termsText}>By continuing, you agree to our </Text>
-          <Pressable onPress={handleTermsPress}>
-            <Text style={styles.termsLink}>Terms</Text>
-          </Pressable>
-          <Text style={styles.termsText}> and </Text>
-          <Pressable onPress={handlePrivacyPress}>
-            <Text style={styles.termsLink}>Privacy Policy</Text>
-          </Pressable>
+          <View style={styles.terms}>
+
+            <Text style={styles.termsText}>By continuing, you agree to our </Text>
+            <Pressable onPress={handleTermsPress}>
+              <Text style={styles.termsLink}>Terms</Text>
+            </Pressable>
+            <Text style={styles.termsText}> and </Text>
+            <Pressable onPress={handlePrivacyPress}>
+              <Text style={styles.termsLink}>Privacy Policy</Text>
+            </Pressable>
+          </View>
         </View>
       </View>
     </SafeAreaView>
@@ -95,6 +98,7 @@ const styles = StyleSheet.create({
   logoContainer: {
     alignItems: 'center',
     marginTop: 60,
+    backgroundColor: "black"
   },
   logo: {
     width: 120,
@@ -135,6 +139,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     flexWrap: 'wrap',
     marginTop: 20,
+  },
+  terms: {
+    width: "60%",
+    flexWrap: 'wrap',
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
   termsText: {
     color: 'rgba(255,255,255,0.6)',
