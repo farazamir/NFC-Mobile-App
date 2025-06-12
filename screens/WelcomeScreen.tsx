@@ -31,7 +31,7 @@ export default function WelcomeScreen() {
         {/* Logo area */}
         <View style={styles.logoContainer}>
           <Image
-            source={require("/assets/v-lapel.svg")}
+            source={require("../assets/images/v-lapel.png")}
             style={styles.logo}
           />
           <Text style={styles.tagline}>Enter the vlore system</Text>
