@@ -48,9 +48,6 @@
     "extra": {
       "router": {
         "origin": false
-      },
-      "eas": {
-        "projectId": "96b379be-ff2d-405a-99ec-2722faa03aba"
       }
     },
     "owner": "cybernef"
