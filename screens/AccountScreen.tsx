@@ -12,9 +12,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import { Feather } from '@expo/vector-icons';
+import LogoutIcon from '../assets/images/logout.svg'
+import Products from '../assets/images/products.svg'
+import History from '../assets/images/history.svg'
 
 export default function AccountScreen() {
   const navigation = useNavigation();
+
+
 
   // Mock user data
   const userData = {
@@ -47,10 +52,11 @@ export default function AccountScreen() {
   const handleEditProfile = () => {
     // In a real app, navigate to edit profile screen
     // For now, just show an alert
-    Alert.alert(
-      'Edit Profile',
-      'This feature will be available in the next update.'
-    );
+    navigation.navigate('EditProfile')
+    // Alert.alert(
+    //   'Edit Profile',
+    //   'This feature will be available in the next update.'
+    // );
   };
 
   return (
@@ -63,12 +69,27 @@ export default function AccountScreen() {
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.profileSection}>
-          <Image
-            source={{ uri: userData.profileImage }}
-            style={styles.profileImage}
-          />
-          <Text style={styles.userName}>{userData.name}</Text>
-          <Text style={styles.userHandle}>{userData.username}</Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+
+            <Image
+              source={{ uri: userData.profileImage }}
+              style={styles.profileImage}
+            />
+            <View>
+
+              <Text style={styles.userName}>{userData.name}</Text>
+              <Text style={styles.userHandle}>{userData.username}</Text>
+            </View>
+          </View>
+          <TouchableOpacity
+
+            onPress={handleEditProfile}
+          >
+            <View style={styles.menuProfile}>
+              <Feather name="edit-2" size={28} color="#B4E817" />
+            </View>
+
+          </TouchableOpacity>
         </View>
 
         <View style={styles.menuSection}>
@@ -78,7 +99,7 @@ export default function AccountScreen() {
             onPress={() => handleNavigation('Inventory')}
           >
             <View style={styles.menuIconContainer}>
-              <Feather name="box" size={28} color="#FFFFFF" />
+              <Products />
             </View>
             <Text style={styles.menuText}>My Products</Text>
           </TouchableOpacity>
@@ -89,38 +110,27 @@ export default function AccountScreen() {
             onPress={() => Alert.alert('Transfer History', 'This feature will be available in the next update.')}
           >
             <View style={styles.menuIconContainer}>
-              <Feather name="clock" size={28} color="#FFFFFF" />
+              <History />
             </View>
             <Text style={styles.menuText}>Transfer History</Text>
           </TouchableOpacity>
 
           {/* Edit Profile */}
-          <TouchableOpacity
-            style={styles.menuItem}
-            onPress={handleEditProfile}
-          >
-            <View style={styles.menuIconContainer}>
-              <Feather name="edit-2" size={28} color="#FFFFFF" />
-            </View>
-            <Text style={styles.menuText}>Edit Profile</Text>
-          </TouchableOpacity>
+
 
           {/* Log Out */}
-          <TouchableOpacity
-            style={styles.menuItem}
-            onPress={handleLogout}
-          >
-            <View style={styles.menuIconContainer}>
-              <Feather name="log-out" size={28} color="#FFFFFF" />
-            </View>
-            <Text style={styles.menuText}>Log Out</Text>
-          </TouchableOpacity>
         </View>
+        <TouchableOpacity
+          style={styles.logoutItem}
+          onPress={handleLogout}
+        >
+          <View style={styles.menuIconContainer}>
+            <LogoutIcon />
+          </View>
+          <Text style={styles.menuText}>Log Out</Text>
+        </TouchableOpacity>
 
-        <View style={styles.footerSection}>
-          <Text style={styles.versionText}>VLORE App v1.0.0</Text>
-          <Text style={styles.copyright}>© 2024 VLORE. All rights reserved.</Text>
-        </View>
+
       </ScrollView>
     </SafeAreaView>
   );
@@ -147,12 +157,14 @@ const styles = StyleSheet.create({
   profileSection: {
     alignItems: 'center',
     marginBottom: 32,
+    flexDirection: "row",
+    justifyContent: "space-between"
   },
   profileImage: {
-    width: 100,
-    height: 100,
+    width: 80,
+    height: 80,
     borderRadius: 50,
-    marginBottom: 16,
+
   },
   userName: {
     color: '#FFFFFF',
@@ -180,10 +192,23 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: 16,
     justifyContent: 'center',
-    width: "45%",
-    borderWidth:1,
-    borderColor:"#555",
-    gap:5
+    width: "49%",
+    borderWidth: 1,
+    borderColor: "#555",
+
+
+  },
+  logoutItem: {
+    flexDirection: 'column',
+    alignItems: 'center',
+    paddingVertical: 16,
+    paddingHorizontal: 16,
+    justifyContent: 'center',
+    width: "98%",
+    borderWidth: 1,
+    borderColor: "#555",
+    gap: 5,
+    borderRadius: 5
 
   },
   menuIconContainer: {
@@ -194,6 +219,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 16,
+  },
+  menuProfile: {
+    width: 40,
+    height: 40,
+    borderRadius: 50,
+    backgroundColor: 'rgba(255,255,255,0.01)',
+    alignItems: 'center',
+    justifyContent: 'center',
+
   },
   menuText: {
     color: '#FFFFFF',

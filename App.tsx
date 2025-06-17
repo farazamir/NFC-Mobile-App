@@ -5,6 +5,7 @@ import { StyleSheet } from 'react-native';
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { Toaster } from 'sonner-native';
 import { Feather, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 
 // Import screens
 import WelcomeScreen from "./screens/WelcomeScreen";
@@ -12,13 +13,24 @@ import HomeScreen from "./screens/HomeScreen";
 import InventoryScreen from "./screens/InventoryScreen";
 import TransferScreen from "./screens/TransferScreen";
 import AccountScreen from "./screens/AccountScreen";
-
+import LogoIcon from './assets/images/logo.svg';
+import LogoGreen from './assets/images/logo-green.svg';
+import DashboardIcon from './assets/images/dashboard.svg';
+import DashboardGreen from './assets/images/dashboard-green.svg'
+import TransferIcon from './assets/images/transfer.svg'
+import TransferGreen from './assets/images/transfer-green.svg'
+import AccountIcon from './assets/images/account.svg'
+import AccountGreen from './assets/images/account-green.svg'
+import SettingsScreen from './screens/components/SettingsScreen';
+import EditProfileScreen from './screens/components/EditProfileScreen';
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
+const AccountStack = createNativeStackNavigator();
+
 
 function MainTabs() {
   return (
-    <Tab.Navigator 
+    <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarActiveTintColor: '#ffffff',
@@ -33,40 +45,46 @@ function MainTabs() {
         }
       })}
     >
-      <Tab.Screen 
-        name="Home" 
-        component={HomeScreen} 
+      <Tab.Screen
+        name="Home"
+        component={HomeScreen}
+
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" color={color} size={size} />
+          tabBarIcon: ({ color, size, focused }) => (
+            !focused ? <LogoIcon width={30} height={30} /> : <LogoGreen width={30} height={30} />
+
           ),
+          title: ""
         }}
       />
-      <Tab.Screen 
-        name="Inventory" 
+      <Tab.Screen
+        name="Inventory"
         component={InventoryScreen}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <MaterialCommunityIcons name="view-grid" color={color} size={size} />
+          tabBarIcon: ({ color, size, focused }) => (
+            !focused ? <DashboardIcon width={30} height={30} /> : <DashboardGreen width={30} height={30} />
           ),
+          title: ""
         }}
       />
-      <Tab.Screen 
-        name="Transfer" 
+      <Tab.Screen
+        name="Transfer"
         component={TransferScreen}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Feather name="repeat" color={color} size={size} />
+          tabBarIcon: ({ color, size, focused }) => (
+            !focused ? <TransferIcon width={30} height={30} /> : <TransferGreen width={30} height={30} />
           ),
+          title: ""
         }}
       />
-      <Tab.Screen 
-        name="Account" 
-        component={AccountScreen}
+      <Tab.Screen
+        name="Account"
+        component={AccountStackNavigator}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Feather name="user" color={color} size={size} />
+          tabBarIcon: ({ color, size, focused }) => (
+            !focused ? <AccountIcon width={30} height={30} /> : <AccountGreen width={30} height={30} />
           ),
+          title: ""
         }}
       />
     </Tab.Navigator>
@@ -81,6 +99,16 @@ function RootStack() {
     </Stack.Navigator>
   );
 }
+function AccountStackNavigator() {
+  return (
+    <AccountStack.Navigator screenOptions={{ headerShown: false }}>
+      <AccountStack.Screen name="AccountHome" component={AccountScreen} />
+      <AccountStack.Screen name="Settings" component={SettingsScreen} />
+      <AccountStack.Screen name="EditProfile" component={EditProfileScreen} />
+    </AccountStack.Navigator>
+  );
+}
+
 
 export default function App() {
   return (
@@ -99,3 +127,4 @@ const styles = StyleSheet.create({
     userSelect: "none"
   }
 });
+//  npm config --location=project set legacy-peer-deps=true

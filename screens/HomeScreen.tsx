@@ -2,11 +2,11 @@ import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { Feather } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { toast } from 'sonner-native';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-
+import TickLogo from '../assets/images/tick-gray.svg'
+import TickActive from '../assets/images/tick-green.svg'
 interface ProductData {
   year: string;
   edition: string;
@@ -52,59 +52,75 @@ export default function HomeScreen() {
         <Text style={styles.headerTitle}>Home</Text>
       </View>
 
-      <View style={styles.content}>
-        {productData ? (
-          <View style={styles.productInfo}>
-            <View style={styles.productDetails}>
-              <ProductInfoRow label="Year:" value={productData.year} />
-              <ProductInfoRow label="Edition:" value={productData.edition} />
-              <ProductInfoRow label="N°:" value={productData.serialNumber} />
-              <ProductInfoRow
-                label="Status:"
-                value={productData.status}
-                valueStyle={{
-                  color: productData.status === 'Active' ? '#4CAF50' : '#F44336',
-                  fontWeight: '600'
-                }}
-              />
-              <View style={styles.infoRow}>
-                <Text style={styles.infoLabel}>Authentic:</Text>
-                <View style={styles.authenticatedContainer}>
-                  {productData.authenticated && (
-                    <Feather name="check" size={16} color="#4CAF50" style={styles.checkIcon} />
-                  )}
-                  <Text style={[
-                    styles.infoValue,
-                    { color: productData.authenticated ? '#4CAF50' : '#F44336' }
-                  ]}>
-                    {productData.authenticated ? 'Authenticated' : 'Not Authenticated'}
-                  </Text>
-                </View>
-              </View>
-            </View>
+      <View style={styles.header}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <Text style={styles.headerTitle}>Morning, Davis</Text>
+          <Text style={styles.statusText}>/ CUS2903{'\n'}ACTIVE</Text>
+        </View>
 
-            {/* Product image placeholder */}
+        {/* Year / Edition / Serial row */}
+        <View style={styles.dataRow}>
+          <View>
+            <Text style={styles.label}>Year</Text>
+            <Text style={styles.value}>2024</Text>
+          </View>
+          <View>
+            <Text style={styles.label}>Edition</Text>
+            <Text style={styles.value}>TIM TIAM</Text>
+          </View>
+          <View>
+            <Text style={styles.label}>N</Text>
+            <Text style={styles.value}>150 / 500</Text>
+          </View>
+        </View>
+
+        {/* Scanner + preview panel */}
+        <View style={styles.scanPanel}>
+          {/* Scan Section */}
+          <View style={styles.scanLeft}>
+            <Ionicons name="scan-outline" size={24} color="#fff" />
+            <Text style={styles.scanText}>Tap to Scan</Text>
+          </View>
+
+          {/* Scan Button */}
+          <TouchableOpacity style={styles.scanButton}>
+            <Ionicons name="arrow-forward" size={28} color="#000" />
+          </TouchableOpacity>
+        </View>
+
+        {/* Status & Product */}
+        <View style={styles.statusRow}>
+          <View style={styles.notificationCard}>
+            <View >
+              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: 'space-between' }}>
+
+                <Feather name="bell" size={28} color="#ccc" />
+                <Text style={styles.notificationNumber}>6</Text>
+              </View>
+              <Text style={styles.notificationText}>Notifications</Text>
+            </View>
+            <View style={{ flexDirection: "column", alignItems: "center", gap: 10, }}>
+              <Feather name="settings" size={28} color="#ccc" />
+              <Text style={styles.notificationText}>Settings</Text>
+            </View>
+          </View>
+
+          <View style={styles.previewCard}>
+            <View style={styles.previewTop}>
+              <TickActive width={18} height={18} />
+              <Text style={styles.activeText}>Active</Text>
+              <TouchableOpacity>
+                <Ionicons name="arrow-forward-circle" size={20} color="#fff" />
+              </TouchableOpacity>
+            </View>
             <Image
-              source={{ uri: 'https://api.a0.dev/assets/image?text=Product&aspect=1:1&seed=product123' }}
-              style={styles.productImage}
+              source={{ uri: 'https://api.a0.dev/assets/image?text=TIM+TAAM&aspect=1:1&seed=product1' }}
+              style={styles.previewImage}
             />
           </View>
-        ) : (
-          <View style={styles.emptyState}>
-            <Text style={styles.emptyText}>No product scanned</Text>
-            <Text style={styles.emptySubText}>Tap the button below to scan your product</Text>
-          </View>
-        )}
-
-        <TouchableOpacity
-          style={styles.scanButton}
-          onPress={handleScanProduct}
-        >
-          <MaterialCommunityIcons name="barcode-scan" size={24} color="#fff" style={styles.scanIcon} />
-
-          <Text style={styles.scanButtonText}>SCAN YOUR PRODUCT</Text>
-        </TouchableOpacity>
+        </View>
       </View>
+
     </SafeAreaView>
   );
 }
@@ -198,11 +214,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#1E1E1E',
     borderWidth: 1,
     borderColor: '#444444',
-    padding: 10,
-    borderRadius: 24,
+    padding: 40,
+    borderRadius: 50,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 20,
+
 
   },
   scanIcon: {
@@ -218,4 +234,93 @@ const styles = StyleSheet.create({
     fontSize: 14,
     letterSpacing: 0.5,
   },
+  statusText: {
+    color: '#aaa',
+    fontSize: 12,
+    textAlign: 'right',
+    fontWeight: '400',
+  },
+  dataRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 16,
+    marginBottom: 20,
+  },
+  label: {
+    color: '#777',
+    fontSize: 12,
+  },
+  value: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '500',
+    marginTop: 4,
+  },
+  scanPanel: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#1A1A1A',
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: 14,
+  },
+  scanLeft: {
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: 40,
+    justifyContent:'space-between'
+  },
+  scanText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '500',
+  },
+
+  statusRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  notificationCard: {
+    padding: 16,
+    borderRadius: 14,
+    width: '48%',
+
+    gap: 20
+  },
+  notificationNumber: {
+    color: '#fff',
+    fontSize: 22,
+    fontWeight: '700',
+    marginVertical: 4,
+  },
+  notificationText: {
+    color: '#ccc',
+    fontSize: 12,
+  },
+  previewCard: {
+    backgroundColor: '#1A1A1A',
+    borderRadius: 14,
+    width: '48%',
+    padding: 12,
+    alignItems: 'center',
+  },
+  previewTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginBottom: 10,
+  },
+  activeText: {
+    color: '#B6FF00',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  previewImage: {
+    width: 80,
+    height: 80,
+    resizeMode: 'contain',
+  },
+
 });

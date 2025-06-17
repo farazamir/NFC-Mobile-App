@@ -5,7 +5,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-
+import TickLogo from '../assets/images/tick-gray.svg'
+import TickActive from '../assets/images/tick-green.svg'
 // Mock data for the inventory
 const mockInventoryData = [
   {
@@ -57,20 +58,37 @@ export default function InventoryScreen() {
       style={styles.productCard}
       onPress={() => handleProductPress(item)}
     >
+      <View style={styles.indicators} >
+        {item.status === 'Active' ? <TickActive /> : <TickLogo />}
+        <View style={styles.activeIndicator} >
+          <Text>
+            {item.status}
+          </Text>
+        </View>
+      </View>
       <View style={styles.imageContainer}>
         <Image source={{ uri: item.imageUrl }} style={styles.productImage} />
-        {item.status === 'Active' ?
-          <View style={styles.statusIndicator} >
-            <MaterialCommunityIcons name="checkbox-marked-circle" size={24} color="green" />
-            {/* <Ionicons name="checkmark-circle" color='#4CAF50' size={24} /> */}
-          </View>
-          : null}
       </View>
       <View style={styles.productInfo}>
-        <Text style={styles.editionText}>{`Edition: ${item.edition}`}</Text>
-        <Text style={styles.serialText}>{`No: ${item.serialNumber}`}</Text>
+        <View>
+          <Text>Year</Text>
+          <Text style={styles.editionText}>{`202${item.id}`}</Text>
+        </View>
+        <View>
+          <Text>N</Text>
+          <Text style={styles.serialText}>{`${item.serialNumber}`}</Text>
+        </View>
 
       </View>
+      <View style={styles.productInfo}>
+        <View>
+          <Text>Edition</Text>
+          <Text style={styles.editionText}>{`${item.edition}`}</Text>
+        </View>
+        <Feather name="more-horizontal" size={30} />
+
+      </View>
+
     </TouchableOpacity>
   );
 
@@ -96,7 +114,7 @@ export default function InventoryScreen() {
           <Feather name="box" size={60} color="#555" />
           <Text style={styles.emptyText}>Your inventory is empty</Text>
           <Text style={styles.emptySubText}>
-            Scan your products to add them to your inventory
+            Tap to Scan
           </Text>
         </View>
       )}
@@ -123,7 +141,7 @@ const styles = StyleSheet.create({
   },
   productCard: {
     width: itemWidth,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+
     margin: gap / 2,
     borderRadius: 12,
     overflow: 'hidden',
@@ -136,16 +154,23 @@ const styles = StyleSheet.create({
     height: itemWidth,
     resizeMode: 'cover',
   },
-  statusIndicator: {
-    position: 'absolute',
-    top: 10,
-    right: 10,
-    // width: 10,
-    // height: 10,
+  indicators: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: "center"
+
+  },
+  activeIndicator: {
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    padding: 10,
     borderRadius: 5,
+    fontSize: 12
+
   },
   productInfo: {
     padding: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   },
   editionText: {
     color: '#FFFFFF',
