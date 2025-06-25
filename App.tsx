@@ -23,7 +23,9 @@ import AccountIcon from './assets/images/account.svg'
 import AccountGreen from './assets/images/account-green.svg'
 import SettingsScreen from './screens/components/SettingsScreen';
 import EditProfileScreen from './screens/components/EditProfileScreen';
+import NotificationsScreen from './screens/components/Notification';
 const Stack = createNativeStackNavigator();
+const HomeStack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 const AccountStack = createNativeStackNavigator();
 
@@ -47,7 +49,7 @@ function MainTabs() {
     >
       <Tab.Screen
         name="Home"
-        component={HomeScreen}
+        component={HomeStackNavigator}
 
         options={{
           tabBarIcon: ({ color, size, focused }) => (
@@ -103,9 +105,19 @@ function AccountStackNavigator() {
   return (
     <AccountStack.Navigator screenOptions={{ headerShown: false }}>
       <AccountStack.Screen name="AccountHome" component={AccountScreen} />
-      <AccountStack.Screen name="Settings" component={SettingsScreen} />
+
       <AccountStack.Screen name="EditProfile" component={EditProfileScreen} />
     </AccountStack.Navigator>
+  );
+}
+function HomeStackNavigator() {
+  return (
+    <HomeStack.Navigator screenOptions={{ headerShown: false }}>
+      <HomeStack.Screen name="HomeMain" component={HomeScreen} />
+      <HomeStack.Screen name="Notificaiton" component={NotificationsScreen} />
+      <HomeStack.Screen name="EditProfile" component={EditProfileScreen} />
+      <AccountStack.Screen name="Settings" component={SettingsScreen} />
+    </HomeStack.Navigator>
   );
 }
 

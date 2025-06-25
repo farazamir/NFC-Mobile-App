@@ -47,10 +47,13 @@ export default function EditProfileScreen() {
                         }
                         style={styles.avatar}
                     />
-                    <TouchableOpacity style={styles.uploadButton} onPress={pickImage}>
-                        <Text style={styles.uploadText}>Upload Image</Text>
-                    </TouchableOpacity>
-                    <Text style={styles.limitText}>Max. 2MB Limit of file size</Text>
+                    <View>
+
+                        <TouchableOpacity style={styles.uploadButton} onPress={pickImage}>
+                            <Text style={styles.uploadText}>Upload Image</Text>
+                        </TouchableOpacity>
+                        <Text style={styles.limitText}>Max. 2MB Limit of file size</Text>
+                    </View>
                 </View>
 
                 {/* Input Fields */}
@@ -112,6 +115,9 @@ const styles = StyleSheet.create({
     profileSection: {
         alignItems: 'center',
         marginBottom: 24,
+        flexDirection: "row",
+        width: "100%",
+        gap: 10
     },
     avatar: {
         width: 100,
@@ -164,10 +170,14 @@ const styles = StyleSheet.create({
         paddingVertical: 14,
         borderRadius: 10,
         alignItems: 'center',
+        flexGrow: 1,
+        alignSelf:"flex-end",
+        verticalAlign:"bottom"
     },
     saveText: {
         color: '#fff',
         fontSize: 16,
         fontWeight: '600',
     },
+    
 });

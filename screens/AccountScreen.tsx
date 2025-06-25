@@ -15,6 +15,7 @@ import { Feather } from '@expo/vector-icons';
 import LogoutIcon from '../assets/images/logout.svg'
 import Products from '../assets/images/products.svg'
 import History from '../assets/images/history.svg'
+import AccountEdit from '../assets/images/edit_icon.svg'
 
 export default function AccountScreen() {
   const navigation = useNavigation();
@@ -86,7 +87,7 @@ export default function AccountScreen() {
             onPress={handleEditProfile}
           >
             <View style={styles.menuProfile}>
-              <Feather name="edit-2" size={28} color="#B4E817" />
+              <AccountEdit />
             </View>
 
           </TouchableOpacity>
@@ -221,10 +222,9 @@ const styles = StyleSheet.create({
     marginRight: 16,
   },
   menuProfile: {
-    width: 40,
-    height: 40,
+    padding:20,
     borderRadius: 50,
-    backgroundColor: 'rgba(255,255,255,0.01)',
+    backgroundColor: 'rgba(255,255,255,0.5)',
     alignItems: 'center',
     justifyContent: 'center',
 

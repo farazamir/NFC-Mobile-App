@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, StyleSheet, FlatList, Image, TouchableOpacity, Dimensions } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, FlatList, Image, TouchableOpacity, Dimensions, ScrollView, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
@@ -7,6 +7,7 @@ import { Feather, Ionicons } from '@expo/vector-icons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import TickLogo from '../assets/images/tick-gray.svg'
 import TickActive from '../assets/images/tick-green.svg'
+import BottomCenterModal from './components/DialogBox';
 // Mock data for the inventory
 const mockInventoryData = [
   {
@@ -47,21 +48,24 @@ const itemWidth = (width - gap * (numColumns + 1)) / numColumns;
 
 export default function InventoryScreen() {
   const navigation = useNavigation();
+  const [visible, setVisible] = useState(false)
+  const [visibleDetail, setVisibleDetail] = useState(false)
 
   const handleProductPress = (item) => {
     // In a real app, this would navigate to a product details screen
     console.log('Product pressed:', item);
+    setVisible(true)
   };
 
   const renderItem = ({ item }) => (
-    <TouchableOpacity
+    <View
       style={styles.productCard}
-      onPress={() => handleProductPress(item)}
+
     >
       <View style={styles.indicators} >
         {item.status === 'Active' ? <TickActive /> : <TickLogo />}
         <View style={styles.activeIndicator} >
-          <Text>
+          <Text style={styles.indicatorText}>
             {item.status}
           </Text>
         </View>
@@ -85,11 +89,68 @@ export default function InventoryScreen() {
           <Text>Edition</Text>
           <Text style={styles.editionText}>{`${item.edition}`}</Text>
         </View>
-        <Feather name="more-horizontal" size={30} />
+        <TouchableOpacity onPress={() => handleProductPress(item)}>
 
+          <Feather name="more-horizontal" size={30} />
+          <BottomCenterModal visible={visible} onClose={() => setVisible(false)} text={"options"}>
+            <View style={styles.optioncontainer}>
+              {/* Info Option */}
+              <TouchableOpacity style={styles.optionRow} onPress={() => { setVisibleDetail(true); setVisible(false) }}>
+                <Ionicons name="information-circle-outline" size={26} color="#6C6F75" />
+                <Text style={styles.optionText}>Info</Text>
+              </TouchableOpacity>
+
+              {/* Feature in home page */}
+              <View style={styles.optionRow}>
+                <MaterialCommunityIcons name="pin" size={26} color="#6C6F75" />
+                <Text style={[styles.optionText, { color: '#888' }]}>
+                  Feature in home page
+                </Text>
+              </View>
+            </View>
+          </BottomCenterModal>
+          <BottomCenterModal visible={visibleDetail} onClose={() => setVisibleDetail(false)} text={"info"}>
+            <ScrollView >
+              {/* Top Badge Section */}
+              <View style={styles.topSection}>
+                <View>
+                  <Text style={styles.label}>Year</Text>
+                  <Text style={styles.value}>2024</Text>
+                </View>
+                <View>
+                  <Text style={styles.label}>Edition</Text>
+                  <Text style={styles.value}>TIM TIAM</Text>
+                </View>
+                <View>
+                  <Text style={styles.label}>N</Text>
+                  <Text style={styles.value}>150 / 500</Text>
+                </View>
+              </View>
+
+              {/* About Product Section */}
+              <Text style={styles.sectionTitle}>About Product</Text>
+
+              <Text style={styles.description}>
+                Introducing “Portal 01” — the first hoodie from VLORE’s new era, where digital and physical realities converge.
+              </Text>
+              <Text style={styles.description}>
+                Crafted from ultra-soft organic cotton blended with recycled polyester, its fabric feels both premium and eco-friendly. A pixelated vortex design, inspired by glitch art, sits at the heart, surrounded by bold, asymmetric digital flames.
+              </Text>
+
+              <Text style={styles.description}>
+                Each hoodie features a discreet NFC tag embedded in the hem, linking to a digital collectible on the blockchain.
+              </Text>
+
+              <Text style={styles.description}>
+                Only 100 units exist, each numbered and authenticated, unlocking access to exclusive AR experiences and secret community events. “Portal 01” isn’t just apparel—it’s a wearable key to the VLORE universe, blending high fashion, technology, and storytelling.
+              </Text>
+            </ScrollView>
+
+          </BottomCenterModal>
+        </TouchableOpacity>
       </View>
 
-    </TouchableOpacity>
+    </View >
   );
 
   return (
@@ -125,7 +186,7 @@ export default function InventoryScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: '#000',
   },
   header: {
     padding: 16,
@@ -137,14 +198,17 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   gridContainer: {
-    padding: gap,
+    // padding: gap,
+    flex: 1
   },
   productCard: {
-    width: itemWidth,
+    width: "50%",
 
-    margin: gap / 2,
-    borderRadius: 12,
+    // margin: gap / 2,
+    borderColor: "#343434",
     overflow: 'hidden',
+    borderWidth: 1,
+    padding: 5
   },
   imageContainer: {
     position: 'relative',
@@ -157,15 +221,35 @@ const styles = StyleSheet.create({
   indicators: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: "center"
+    alignItems: "center",
+    marginBottom: 4
 
   },
+  optioncontainer: {
+
+  },
+  optionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 16,
+    gap: 10,
+  },
+  optionText: {
+    fontSize: 18,
+    color: '#ccc',
+  },
+
   activeIndicator: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: '#1C1C1C',
     padding: 10,
     borderRadius: 5,
-    fontSize: 12
+    fontSize: 12,
 
+
+  },
+  indicatorText: {
+
+    color: "#6C6F75"
   },
   productInfo: {
     padding: 12,
@@ -204,4 +288,42 @@ const styles = StyleSheet.create({
     color: '#AAAAAA',
     textAlign: 'center',
   },
+
+  topSection: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    backgroundColor: '#141414',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 20,
+  },
+  label: {
+    color: '#aaa',
+    fontSize: 12,
+  },
+  value: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '600',
+    marginTop: 4,
+  },
+  sectionTitle: {
+    color: '#aaa',
+    fontSize: 14,
+    fontWeight: '600',
+    marginBottom: 10,
+  },
+  description: {
+    color: '#ccc',
+    fontSize: 14,
+    marginBottom: 14,
+    lineHeight: 20,
+  },
+  link: {
+    color: '#87CEFA',
+    fontSize: 14,
+    marginBottom: 14,
+    lineHeight: 20,
+  },
+
 });

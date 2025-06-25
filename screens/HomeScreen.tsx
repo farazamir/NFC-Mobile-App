@@ -3,10 +3,11 @@ import { View, Text, StyleSheet, TouchableOpacity, Alert, Image } from 'react-na
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Feather, Ionicons } from '@expo/vector-icons';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { toast } from 'sonner-native';
-import TickLogo from '../assets/images/tick-gray.svg'
-import TickActive from '../assets/images/tick-green.svg'
+import Notification from '../assets/images/notification.svg'
+import TapScan from '../assets/images/tap_to_scan.svg'
+import HoodieCarousel from './components/HoodieCarousel';
 interface ProductData {
   year: string;
   edition: string;
@@ -17,7 +18,7 @@ interface ProductData {
 
 export default function HomeScreen() {
   const [productData, setProductData] = useState<ProductData | null>(null);
-
+  const navigation = useNavigation()
   // Reset product data when screen comes into focus (simulating a fresh scan)
   useFocusEffect(
     useCallback(() => {
@@ -78,7 +79,7 @@ export default function HomeScreen() {
         <View style={styles.scanPanel}>
           {/* Scan Section */}
           <View style={styles.scanLeft}>
-            <Ionicons name="scan-outline" size={24} color="#fff" />
+            <TapScan />
             <Text style={styles.scanText}>Tap to Scan</Text>
           </View>
 
@@ -88,37 +89,31 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Status & Product */}
         <View style={styles.statusRow}>
-          <View style={styles.notificationCard}>
-            <View >
-              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: 'space-between' }}>
-
-                <Feather name="bell" size={28} color="#ccc" />
-                <Text style={styles.notificationNumber}>6</Text>
+          {/* Left Column */}
+          <View style={styles.tileColumn}>
+            <TouchableOpacity style={[styles.tileBox, { justifyContent: 'space-between' }]} onPress={() => navigation.navigate("Notificaiton" as never)}>
+              <View style={styles.iconRow}>
+                <Notification />
+                <Text style={styles.badge}>6</Text>
               </View>
-              <Text style={styles.notificationText}>Notifications</Text>
-            </View>
-            <View style={{ flexDirection: "column", alignItems: "center", gap: 10, }}>
-              <Feather name="settings" size={28} color="#ccc" />
-              <Text style={styles.notificationText}>Settings</Text>
-            </View>
+              <Text style={styles.notificationLabel}>Notifications</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity style={styles.tileBox} onPress={() => navigation.navigate("Settings" as never)}>
+              <Ionicons name="settings-outline" size={24} color="#aaa" />
+              <Text style={styles.notificationLabel}>Settings</Text>
+            </TouchableOpacity>
           </View>
 
-          <View style={styles.previewCard}>
-            <View style={styles.previewTop}>
-              <TickActive width={18} height={18} />
-              <Text style={styles.activeText}>Active</Text>
-              <TouchableOpacity>
-                <Ionicons name="arrow-forward-circle" size={20} color="#fff" />
-              </TouchableOpacity>
-            </View>
-            <Image
-              source={{ uri: 'https://api.a0.dev/assets/image?text=TIM+TAAM&aspect=1:1&seed=product1' }}
-              style={styles.previewImage}
-            />
+          {/* Right Column */}
+          <View style={styles.carouselColumn}>
+            <HoodieCarousel />
           </View>
         </View>
+
+
+
       </View>
 
     </SafeAreaView>
@@ -211,10 +206,10 @@ const styles = StyleSheet.create({
   },
   scanButton: {
     flexDirection: 'row',
-    backgroundColor: '#1E1E1E',
+    backgroundColor: '#fff',
     borderWidth: 1,
     borderColor: '#444444',
-    padding: 40,
+    padding: 30,
     borderRadius: 50,
     alignItems: 'center',
     justifyContent: 'center',
@@ -269,7 +264,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'flex-start',
     gap: 40,
-    justifyContent:'space-between'
+    justifyContent: 'space-between'
   },
   scanText: {
     color: '#fff',
@@ -280,24 +275,65 @@ const styles = StyleSheet.create({
   statusRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    marginTop: 10,
+    gap: 10,
   },
-  notificationCard: {
-    padding: 16,
-    borderRadius: 14,
-    width: '48%',
 
-    gap: 20
+  tileColumn: {
+    flex: 1,
+    height: 410,
+    width: 130,
+
   },
-  notificationNumber: {
-    color: '#fff',
+  carouselColumn: {
+    flex: 1,
+    height: 400,
+    maxWidth: 230
+  },
+
+  tileBox: {
+    flex: 1,
+    backgroundColor: '#1a1a1a',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 20,
+    marginBottom: 12,
+
+  },
+
+
+
+  notificationCard: {
+    backgroundColor: '#1a1a1a',
+    borderRadius: 10,
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+    paddingVertical: 20,
+  },
+
+  iconRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 6,
+    justifyContent: "space-between",
+    width: "100%",
+    paddingHorizontal: 15
+  },
+  badge: {
+    marginLeft: 6,
     fontSize: 22,
-    fontWeight: '700',
-    marginVertical: 4,
+    fontWeight: '600',
+    color: '#888',
   },
-  notificationText: {
-    color: '#ccc',
-    fontSize: 12,
+  notificationLabel: {
+    color: '#fff',
+    fontSize: 14,
+    marginTop: 4,
   },
+
   previewCard: {
     backgroundColor: '#1A1A1A',
     borderRadius: 14,

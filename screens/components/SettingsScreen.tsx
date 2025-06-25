@@ -7,12 +7,18 @@ import {
     Switch,
     Linking,
     ScrollView,
+    TextInput,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Entypo, Feather, FontAwesome, MaterialIcons } from '@expo/vector-icons';
+import { Entypo, Feather, FontAwesome, Ionicons, MaterialIcons } from '@expo/vector-icons';
+import BottomCenterModal from './DialogBox';
+import LanguageSelector from './LanguageSelector';
 
 export default function SettingsScreen() {
     const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+    const [showModal, setShowModal] = useState(false);
+    const [showLanguage, setShowLanguage] = useState(false);
+
 
     return (
         <SafeAreaView style={styles.container}>
@@ -25,10 +31,10 @@ export default function SettingsScreen() {
 
                 {/* Setting options */}
                 <View style={styles.card}>
-                    <View style={styles.row}>
+                    <TouchableOpacity style={styles.row} onPress={() => setShowLanguage(true)}>
                         <Entypo name="language" size={18} color="#ccc" />
                         <Text style={styles.rowText}>Languages</Text>
-                    </View>
+                    </TouchableOpacity>
                 </View>
 
                 <View style={styles.card}>
@@ -46,10 +52,10 @@ export default function SettingsScreen() {
                 </View>
 
                 <View style={styles.card}>
-                    <View style={styles.row}>
+                    <TouchableOpacity style={styles.row} onPress={() => setShowModal(true)}>
                         <FontAwesome name="lock" size={18} color="#ccc" />
                         <Text style={styles.rowText}>Recover My PIN</Text>
-                    </View>
+                    </TouchableOpacity>
                 </View>
 
                 {/* Links */}
@@ -76,6 +82,31 @@ export default function SettingsScreen() {
                     <Text style={styles.linkText}>About App</Text>
                     <Text style={styles.version}>v1.0.9</Text>
                 </View>
+
+                <BottomCenterModal text={"Recover my pin"} visible={showModal} onClose={() => setShowModal(false)} >
+
+
+
+                    <Text style={styles.label}>Enter your register email for the PIN.</Text>
+
+                    <View style={styles.inputWrapper}>
+                        <Ionicons name="mail" size={18} color="#aaa" style={{ marginRight: 8 }} />
+                        <TextInput placeholder="Enter Email" placeholderTextColor="#aaa" style={styles.input} />
+                    </View>
+                    <View style={styles.pinActionsButton}>
+
+                        <TouchableOpacity style={styles.actionBtn}>
+                            <Text style={styles.btnText}>Recover</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity style={styles.actionBtn}>
+                            <Text style={styles.btnText}>Generate New Pin</Text>
+                        </TouchableOpacity>
+                    </View>
+                </BottomCenterModal>
+                <BottomCenterModal text={"Select Language"} visible={showLanguage} onClose={() => setShowLanguage(false)} >
+                    <LanguageSelector />
+                </BottomCenterModal>
+
             </ScrollView>
         </SafeAreaView>
     );
@@ -135,4 +166,44 @@ const styles = StyleSheet.create({
         color: '#777',
         fontSize: 12,
     },
+    actionBtn: {
+        backgroundColor: '#333',
+        borderRadius: 10,
+        paddingVertical: 14,
+        alignItems: 'center',
+        marginVertical: 10,
+        width: "50%"
+    },
+    btnText: {
+        color: '#fff',
+        fontWeight: '500',
+        fontSize: 16,
+    },
+    orText: {
+        color: '#aaa',
+        textAlign: 'center',
+        marginVertical: 16,
+    },
+    inputWrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#2a2a2a',
+        borderRadius: 10,
+        padding: 12,
+        marginBottom: 12,
+    },
+    input: {
+        color: '#fff',
+        flex: 1,
+    },
+    label: {
+        color: "white",
+        marginBottom: 10
+    },
+    pinActionsButton: {
+        flexDirection: "row",
+        width: "100%",
+        justifyContent: "space-between",
+        gap: 5
+    }
 });
