@@ -1,6 +1,9 @@
 const { getDefaultConfig } = require("expo/metro-config");
+const {
+  wrapWithReanimatedMetroConfig,
+} = require("react-native-reanimated/metro-config");
 
-module.exports = (() => {
+const config = (() => {
   const config = getDefaultConfig(__dirname);
   const { transformer, resolver } = config;
 
@@ -17,3 +20,6 @@ module.exports = (() => {
 
   return config;
 })();
+
+module.exports = wrapWithReanimatedMetroConfig(config);
+// This configuration is for a React Native project using Expo and Reanimated.

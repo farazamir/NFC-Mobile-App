@@ -10,6 +10,12 @@ import TapScan from '../../assets/images/tap_to_scan.svg'
 import Settings from '../../assets/images/settings.svg'
 import HoodieCarousel from '../components/HoodieCarousel';
 import { supabase } from '../util/supabase.js'
+import NfcManager, { NfcTech, Ndef } from 'react-native-nfc-manager';
+
+
+// Pre-step, call this before any NFC operations
+// NfcManager.start();
+
 interface ProductData {
   year: string;
   edition: string;
@@ -17,10 +23,15 @@ interface ProductData {
   status: 'Active' | 'Inactive';
   authenticated: boolean;
 }
+NfcManager.start();
+
 
 export default function HomeScreen() {
   const [productData, setProductData] = useState<ProductData[] | null>(null);
   const [activeProduct, setActiveProduct] = useState<ProductData | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState<any | null>(null);
+
+  const [isTag, setIsTag] = useState<any | null>(null);
 
   const navigation = useNavigation()
   // Reset product data when screen comes into focus (simulating a fresh scan)
@@ -47,24 +58,26 @@ export default function HomeScreen() {
       setProductData(null);
     }, [])
   );
-  
-  const handleScanProduct = () => {
-    // Simulate NFC reading with a delay
-    toast.info('Scanning product...');
 
-    setTimeout(() => {
-      // Mock product data - in a real app, this would come from the NFC scan
-      const mockProductData: ProductData = {
-        year: '2024',
-        edition: 'TIM TAAM',
-        serial: '150 / 500',
-        status: 'Active',
-        authenticated: true
-      };
 
-      // setProductData(mockProductData);
-      toast.success('Product authenticated!');
-    }, 1500);
+  const handleScanProduct = async () => {
+    try {
+      console.log('start')
+      // register for the NFC tag with NDEF in it
+      await NfcManager.requestTechnology(NfcTech.Ndef);
+      // the resolved tag object will contain `ndefMessage` property
+      setIsAuthenticated('Tag is Authenticated');
+      console.log('object');
+      const tag = await NfcManager.getTag();
+      console.warn('Tag found', tag);
+      setIsTag(tag)
+    } catch (ex) {
+      console.warn('Oops!', ex);
+    } finally {
+      // stop the nfc scanning
+      NfcManager.cancelTechnologyRequest();
+    }
+
   };
 
 
@@ -79,7 +92,7 @@ export default function HomeScreen() {
           <Text style={styles.statusText}>/ CUS2903{'\n'}ACTIVE</Text>
         </View>
         <View style={{ flexGrow: 1, paddingVertical: 30 }}>
-          {/* <Text style={styles.headerTitle}>Home</Text> */}
+          <Text style={styles.headerTitle}>{isTag || isAuthenticated || "Testing Tag"}</Text>
         </View>
 
 
@@ -108,7 +121,7 @@ export default function HomeScreen() {
           </View>
 
           {/* Scan Button */}
-          <TouchableOpacity style={styles.scanButton}>
+          <TouchableOpacity style={styles.scanButton} onPress={handleScanProduct}>
             <Ionicons name="arrow-forward" size={28} color="#000" />
           </TouchableOpacity>
         </View>

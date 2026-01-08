@@ -14,7 +14,6 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.vlapel.app",
-
       "infoPlist": {
         "NFCReaderUsageDescription": "Allow VLAPEL to use NFC to scan and verify your products.",
         "ITSAppUsesNonExemptEncryption": false
@@ -41,7 +40,20 @@
       "output": "single",
       "favicon": "./assets/images/v-lapel.png"
     },
-    "plugins": [],
+    "plugins": [
+      [
+        "react-native-nfc-manager",
+        {
+          "nfcPermission": "Custom permission message",
+          "selectIdentifiers": ["A0000002471001"],
+          "systemCodes": ["8008"],
+          "includeNdefEntitlement": false,
+          "android": {
+            "readerMode": true
+          }
+        }
+      ]
+    ],
     "experiments": {
       "typedRoutes": true
     },
