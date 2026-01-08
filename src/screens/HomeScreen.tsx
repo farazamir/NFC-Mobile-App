@@ -5,27 +5,49 @@ import { StatusBar } from 'expo-status-bar';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { toast } from 'sonner-native';
-import Notification from '../assets/images/notification.svg'
-import TapScan from '../assets/images/tap_to_scan.svg'
-import HoodieCarousel from './components/HoodieCarousel';
+import Notification from '../../assets/images/notification.svg'
+import TapScan from '../../assets/images/tap_to_scan.svg'
+import Settings from '../../assets/images/settings.svg'
+import HoodieCarousel from '../components/HoodieCarousel';
+import { supabase } from '../util/supabase.js'
 interface ProductData {
   year: string;
   edition: string;
-  serialNumber: string;
+  serial: string;
   status: 'Active' | 'Inactive';
   authenticated: boolean;
 }
 
 export default function HomeScreen() {
-  const [productData, setProductData] = useState<ProductData | null>(null);
+  const [productData, setProductData] = useState<ProductData[] | null>(null);
+  const [activeProduct, setActiveProduct] = useState<ProductData | null>(null);
+
   const navigation = useNavigation()
   // Reset product data when screen comes into focus (simulating a fresh scan)
   useFocusEffect(
     useCallback(() => {
+      // Reset product data when the screen is focused
+      let query = supabase.from("products").select("*", { count: "exact" });
+
+      query.then(({ data, error }) => {
+        if (error) {
+          console.error('Error fetching products:', error);
+          toast.error('Failed to fetch product data');
+          return;
+        }
+        if (data && data.length > 0) {
+          // Assuming we want the first product
+          setProductData(data);
+          setActiveProduct(data[0]);
+        } else {
+          setProductData(null);
+        }
+      });
+
       setProductData(null);
     }, [])
   );
-
+  
   const handleScanProduct = () => {
     // Simulate NFC reading with a delay
     toast.info('Scanning product...');
@@ -35,43 +57,45 @@ export default function HomeScreen() {
       const mockProductData: ProductData = {
         year: '2024',
         edition: 'TIM TAAM',
-        serialNumber: '150 / 500',
+        serial: '150 / 500',
         status: 'Active',
         authenticated: true
       };
 
-      setProductData(mockProductData);
+      // setProductData(mockProductData);
       toast.success('Product authenticated!');
     }, 1500);
   };
+
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="light" />
 
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Home</Text>
-      </View>
 
       <View style={styles.header}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text style={styles.headerTitle}>Morning, Davis</Text>
           <Text style={styles.statusText}>/ CUS2903{'\n'}ACTIVE</Text>
         </View>
+        <View style={{ flexGrow: 1, paddingVertical: 30 }}>
+          {/* <Text style={styles.headerTitle}>Home</Text> */}
+        </View>
+
 
         {/* Year / Edition / Serial row */}
         <View style={styles.dataRow}>
           <View>
             <Text style={styles.label}>Year</Text>
-            <Text style={styles.value}>2024</Text>
+            <Text style={styles.value}>{activeProduct?.year ? activeProduct?.year : null}</Text>
           </View>
           <View>
             <Text style={styles.label}>Edition</Text>
-            <Text style={styles.value}>TIM TIAM</Text>
+            <Text style={styles.value}>{activeProduct?.edition ? activeProduct?.edition : null}</Text>
           </View>
           <View>
             <Text style={styles.label}>N</Text>
-            <Text style={styles.value}>150 / 500</Text>
+            <Text style={styles.value}>{activeProduct?.serial ? activeProduct?.serial : null}</Text>
           </View>
         </View>
 
@@ -101,14 +125,17 @@ export default function HomeScreen() {
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.tileBox} onPress={() => navigation.navigate("Settings" as never)}>
-              <Ionicons name="settings-outline" size={24} color="#aaa" />
+              <Settings />
               <Text style={styles.notificationLabel}>Settings</Text>
             </TouchableOpacity>
           </View>
 
           {/* Right Column */}
           <View style={styles.carouselColumn}>
-            <HoodieCarousel />
+            {productData?.length ?
+              <HoodieCarousel productData={productData} onImageChange={(item) => setActiveProduct(item)}
+              />
+              : null}
           </View>
         </View>
 
@@ -316,17 +343,18 @@ const styles = StyleSheet.create({
 
   iconRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 6,
+    alignItems: 'flex-start',
+    // marginBottom: 6,
     justifyContent: "space-between",
     width: "100%",
     paddingHorizontal: 15
   },
   badge: {
-    marginLeft: 6,
-    fontSize: 22,
+    // marginLeft: 6,
+    fontSize: 32,
     fontWeight: '600',
     color: '#888',
+
   },
   notificationLabel: {
     color: '#fff',

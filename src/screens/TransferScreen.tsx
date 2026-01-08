@@ -12,10 +12,13 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { Feather } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { toast } from 'sonner-native';
-import TickLogo from '../assets/images/tick-gray.svg'
-import TickActive from '../assets/images/tick-green.svg'
+import TickLogo from '../../assets/images/tick-gray.svg'
+import TickActive from '../../assets/images/tick-green.svg'
+import NFCLogo from '../../assets/images/nfc_image.svg'
+
+
 // Mock data for the transfer list
 const mockProductsData = [
   {
@@ -42,7 +45,47 @@ const mockProductsData = [
 ];
 
 export default function TransferScreen() {
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [step, setStep] = useState(1); // 1: PIN entry, 2: Scanning, 3: Completed
+  const [pin, setPin] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [newPin, setNewPin] = useState('');
 
+  const handleTransfer = (product) => {
+    setSelectedProduct(product);
+    setModalVisible(true);
+    setStep(1);
+    setPin('');
+  };
+
+  const handlePinSubmit = () => {
+    if (pin.length !== 4) {
+      toast.error('Please enter a valid 4-digit PIN');
+      return;
+    }
+
+    // Simulate verifying PIN
+    setLoading(true);
+
+    setTimeout(() => {
+
+
+      // Simulate NFC scanning
+      setTimeout(() => {
+        setStep(3);
+        // Generate a new PIN for the next owner
+        setNewPin(Math.floor(1000 + Math.random() * 9000).toString());
+      }, 2000);
+    }, 1500);
+    setLoading(false)
+  };
+
+  const handleCompleteTransfer = () => {
+    setModalVisible(false);
+    toast.success('Product transferred successfully!');
+  };
 
   const renderItem = ({ item }) => (
     <View style={styles.productCard}>
@@ -75,29 +118,122 @@ export default function TransferScreen() {
           </View>
         </View>
       </View>
-      <View
-        style={styles.transferButton}
+      <TouchableOpacity
+        style={styles.actionBtn}
+        onPress={() => handleTransfer(item)}
+      >
+        <Text style={styles.btnText}>TRANSFER</Text>
 
-      >
-        <Text style={styles.transferButtonText}>TRANSFER To</Text>
-        <Text style={styles.transferButtonText}>Example@gmail.com</Text>
-      </View>
-      <View
-        style={styles.purchaseInner}
-      >
-        <View>
-          <Text style={styles.transferButtonText}>Purchase Date</Text>
-          <Text style={styles.transferButtonText}>20 /08 /2024</Text>
-        </View>
-        <View>
-          <Text style={styles.transferButtonText}>Transfer Date</Text>
-          <Text style={styles.transferButtonText}>30 /08 /2024</Text>
-        </View>
-      </View>
+
+      </TouchableOpacity>
+
     </View>
   );
 
+  // Modal content based on the current step
+  const renderModalContent = () => {
+    switch (step) {
+      case 1: // Scanning
+        return (
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>Scanning Product</Text>
+            <NFCLogo />
+            <Text style={styles.modalSubtitle}>
+              Tap the phone to your product NFC Tag to it to make purchase, active or Transfer it.
+            </Text>
+            <TouchableOpacity
+              style={styles.actionBtn}
+              onPress={() => setStep(2)}
+            >
+              <Text style={styles.btnText}>Turn on NFC</Text>
+            </TouchableOpacity>
+          </View>
+        );
 
+
+      case 2:
+        return (
+          <View>
+            <View style={styles.productCard}>
+              <View style={styles.indicators} >
+                {selectedProduct.status === 'Active' ? <TickActive /> : <TickLogo />}
+                <View style={styles.activeIndicator} >
+                  <Text>
+                    {selectedProduct.status}
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.cardContent}>
+
+                <Image source={{ uri: selectedProduct.imageUrl }} style={styles.productImage} />
+                <View style={styles.productInfo}>
+                  <View style={styles.productInner}>
+
+                    <View>
+                      <Text>Year</Text>
+                      <Text style={styles.productText}>202{selectedProduct.id}</Text>
+                    </View>
+                    <View>
+                      <Text>N</Text>
+                      <Text style={styles.productText}>{selectedProduct.serialNumber}</Text>
+                    </View>
+                  </View>
+                  <View>
+                    <Text>Edition</Text>
+                    <Text style={styles.productText}>{selectedProduct.edition}</Text>
+                  </View>
+                </View>
+              </View>
+            </View>
+
+            <Text style={styles.label}>Enter the email of the person you want to transfer this product.</Text>
+
+            <View style={styles.inputWrapper}>
+              <Ionicons name="mail" size={18} color="#aaa" style={{ marginRight: 8 }} />
+              <TextInput placeholder="Enter Email" placeholderTextColor="#aaa" style={styles.input} />
+            </View>
+
+            <TouchableOpacity style={styles.actionBtn} onPress={() => { setStep(3); }}>
+              <Text style={styles.btnText}>Transfer</Text>
+            </TouchableOpacity>
+
+          </View>
+        )
+
+      case 3: // PIN Entry
+        return (
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>Enter Your Secret PIN</Text>
+
+            <TextInput
+              style={styles.pinInput}
+              placeholder="Enter PIN"
+              placeholderTextColor="#666"
+              keyboardType="number-pad"
+              maxLength={4}
+              secureTextEntry
+              value={pin}
+              onChangeText={setPin}
+            />
+            <TouchableOpacity
+              style={[styles.modalButton, pin.length !== 4 && styles.modalButtonDisabled]}
+              onPress={handlePinSubmit}
+              disabled={pin.length !== 4 || loading}
+            >
+              {loading ? (
+                <ActivityIndicator color="#FFF" />
+              ) : (
+                <Text style={styles.modalButtonText}>VERIFY</Text>
+              )}
+            </TouchableOpacity>
+          </View>
+        );
+
+
+      default:
+        return null;
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -124,7 +260,30 @@ export default function TransferScreen() {
         }
       />
 
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalContainer}>
+          <View style={styles.modalView}>
+            {step === 3 ? null : (
 
+              <View style={styles.indicators}>
+                <Text style={styles.header}>{step === 1 ? "Tap to Scan" : "Transfer"}</Text>
+                <TouchableOpacity onPress={() => setModalVisible(false)} style={styles.closeButton}>
+                  <Ionicons name="close" size={24} color="#6C6F75" />
+                </TouchableOpacity>
+              </View>
+            )}
+
+            {renderModalContent()}
+
+
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -135,8 +294,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#000000',
   },
   header: {
-    padding: 16,
-    marginBottom: 8,
+    // padding: 16,
+    // marginBottom: 8,
   },
   headerTitle: {
     color: '#FFFFFF',
@@ -144,7 +303,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   listContainer: {
-    padding: 16,
+    // padding: 16,
   },
   indicators: {
     flexDirection: 'row',
@@ -160,11 +319,12 @@ const styles = StyleSheet.create({
 
   },
   productCard: {
-    backgroundColor: 'rgba(255,255,255,0.1)',
-    borderRadius: 12,
+    backgroundColor: 'transparent',
+    
     marginBottom: 16,
     padding: 10,
-    borderWidth: 1,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
     borderColor: '#555',
     gap: 5
   },
@@ -190,12 +350,15 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderRadius: 5,
+    width: "100%"
 
   },
   transferButtonText: {
     color: '#FFFFFF',
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '600',
+    textAlign: "center",
+    padding: 10
   },
   emptyState: {
     flex: 1,
@@ -314,8 +477,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   closeButton: {
-    marginTop: 16,
-    alignItems: 'center',
+    borderRadius: 5,
+    backgroundColor: "#232323",
+    padding: 10
   },
   closeButtonText: {
     color: '#999999',
@@ -361,4 +525,38 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 24,
   },
+  actionBtn: {
+    backgroundColor: '#333',
+    borderRadius: 10,
+    paddingVertical: 14,
+    alignItems: 'center',
+    marginVertical: 10,
+    width: "100%"
+  },
+  btnText: {
+    color: '#fff',
+    fontWeight: '500',
+    fontSize: 16,
+  },
+  orText: {
+    color: '#aaa',
+    textAlign: 'center',
+    marginVertical: 16,
+  },
+  inputWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#2a2a2a',
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 12,
+  },
+  input: {
+    color: '#fff',
+    flex: 1,
+  },
+  label: {
+    color: "white",
+    marginBottom: 10
+  }
 });

@@ -1,40 +1,44 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, FlatList, Image, TouchableOpacity, Dimensions, ScrollView, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import TickLogo from '../assets/images/tick-gray.svg'
-import TickActive from '../assets/images/tick-green.svg'
-import BottomCenterModal from './components/DialogBox';
+import TickLogo from '../../assets/images/tick-gray.svg'
+import TickActive from '../../assets/images/tick-green.svg'
+import Features from '../../assets/images/features.svg'
+import Info from '../../assets/images/info.svg'
+import BottomCenterModal from '../components/DialogBox';
+import { supabase } from '../util/supabase';
+import { toast } from 'sonner-native';
 // Mock data for the inventory
 const mockInventoryData = [
   {
     id: '1',
     edition: 'TIM TAAM',
-    serialNumber: '150/500',
+    serial: '150/500',
     status: 'Active',
     imageUrl: 'https://api.a0.dev/assets/image?text=Product+1&aspect=1:1&seed=product1',
   },
   {
     id: '2',
     edition: 'Essencial',
-    serialNumber: '300/500',
+    serial: '300/500',
     status: 'Active',
     imageUrl: 'https://api.a0.dev/assets/image?text=Product+2&aspect=1:1&seed=product2',
   },
   {
     id: '3',
     edition: 'Classical',
-    serialNumber: '271/400',
+    serial: '271/400',
     status: 'Active',
     imageUrl: 'https://api.a0.dev/assets/image?text=Product+3&aspect=1:1&seed=product3',
   },
   {
     id: '4',
     edition: 'TIM TAAM',
-    serialNumber: '180/500',
+    serial: '180/500',
     status: 'Inactive',
     imageUrl: 'https://api.a0.dev/assets/image?text=Product+4&aspect=1:1&seed=product4',
   },
@@ -47,6 +51,7 @@ const gap = 12;
 const itemWidth = (width - gap * (numColumns + 1)) / numColumns;
 
 export default function InventoryScreen() {
+  const [productData, setProductData] = useState(null);
   const navigation = useNavigation();
   const [visible, setVisible] = useState(false)
   const [visibleDetail, setVisibleDetail] = useState(false)
@@ -56,6 +61,30 @@ export default function InventoryScreen() {
     console.log('Product pressed:', item);
     setVisible(true)
   };
+  useFocusEffect(
+    useCallback(() => {
+      // Reset product data when the screen is focused
+      let query = supabase.from("products").select("*", { count: "exact" });
+
+      query.then(({ data, error }) => {
+        if (error) {
+          console.error('Error fetching products:', error);
+          toast.error('Failed to fetch product data');
+          return;
+        }
+        if (data && data.length > 0) {
+          // Assuming we want the first product
+          setProductData(data);
+
+        } else {
+          setProductData(null);
+        }
+      });
+
+      setProductData(null);
+    }, [])
+  );
+
 
   const renderItem = ({ item }) => (
     <View
@@ -63,15 +92,15 @@ export default function InventoryScreen() {
 
     >
       <View style={styles.indicators} >
-        {item.status === 'Active' ? <TickActive /> : <TickLogo />}
+        {item.status ? <TickActive /> : <TickLogo />}
         <View style={styles.activeIndicator} >
           <Text style={styles.indicatorText}>
-            {item.status}
+            {item.status ? "Active" : "InActive"}
           </Text>
         </View>
       </View>
       <View style={styles.imageContainer}>
-        <Image source={{ uri: item.imageUrl }} style={styles.productImage} />
+        <Image source={{ uri: item.image }} style={styles.productImage} />
       </View>
       <View style={styles.productInfo}>
         <View>
@@ -80,7 +109,7 @@ export default function InventoryScreen() {
         </View>
         <View>
           <Text>N</Text>
-          <Text style={styles.serialText}>{`${item.serialNumber}`}</Text>
+          <Text style={styles.serialText}>{`${item.serial}`}</Text>
         </View>
 
       </View>
@@ -96,13 +125,13 @@ export default function InventoryScreen() {
             <View style={styles.optioncontainer}>
               {/* Info Option */}
               <TouchableOpacity style={styles.optionRow} onPress={() => { setVisibleDetail(true); setVisible(false) }}>
-                <Ionicons name="information-circle-outline" size={26} color="#6C6F75" />
+                <Info />
                 <Text style={styles.optionText}>Info</Text>
               </TouchableOpacity>
 
               {/* Feature in home page */}
               <View style={styles.optionRow}>
-                <MaterialCommunityIcons name="pin" size={26} color="#6C6F75" />
+                <Features />
                 <Text style={[styles.optionText, { color: '#888' }]}>
                   Feature in home page
                 </Text>
@@ -161,14 +190,16 @@ export default function InventoryScreen() {
         <Text style={styles.headerTitle}>Inventory</Text>
       </View>
 
-      {mockInventoryData.length > 0 ? (
+      {productData?.length > 0 ? (
         <FlatList
-          data={mockInventoryData}
+          data={productData}
           renderItem={renderItem}
           keyExtractor={(item) => item.id}
           numColumns={numColumns}
           contentContainerStyle={styles.gridContainer}
           showsVerticalScrollIndicator={false}
+          disableVirtualization={false}
+
         />
       ) : (
         <View style={styles.emptyState}>
@@ -199,7 +230,7 @@ const styles = StyleSheet.create({
   },
   gridContainer: {
     // padding: gap,
-    flex: 1
+    // flex: 1
   },
   productCard: {
     width: "50%",

@@ -12,10 +12,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import { Feather } from '@expo/vector-icons';
-import LogoutIcon from '../assets/images/logout.svg'
-import Products from '../assets/images/products.svg'
-import History from '../assets/images/history.svg'
-import AccountEdit from '../assets/images/edit_icon.svg'
+import LogoutIcon from '../../assets/images/logout.svg'
+import Products from '../../assets/images/my_products.svg'
+import History from '../../assets/images/my_history.svg'
+import AccountEdit from '../../assets/images/edit_icon.svg'
 
 export default function AccountScreen() {
   const navigation = useNavigation();
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   menuProfile: {
     padding:20,
     borderRadius: 50,
-    backgroundColor: 'rgba(255,255,255,0.5)',
+    backgroundColor: '#000',
     alignItems: 'center',
     justifyContent: 'center',
 

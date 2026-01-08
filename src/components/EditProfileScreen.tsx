@@ -11,7 +11,10 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather, FontAwesome, Entypo } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
-
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import AccountIcon from '../../assets/images/account.svg'
+import UserName from '../../assets/images/username.svg'
+import Email from '../../assets/images/email.svg'
 export default function EditProfileScreen() {
     const [profileImage, setProfileImage] = useState(null);
 
@@ -59,22 +62,22 @@ export default function EditProfileScreen() {
                 {/* Input Fields */}
                 <View style={styles.inputContainer}>
                     <View style={styles.inputWrapper}>
-                        <Feather name="user" size={18} color="#888" style={styles.icon} />
+                        <AccountIcon />
                         <TextInput style={styles.input} placeholder="Full Name" placeholderTextColor="#888" />
                     </View>
 
                     <View style={styles.inputWrapper}>
-                        <FontAwesome name="id-card" size={18} color="#888" style={styles.icon} />
+                        <UserName />
                         <TextInput style={styles.input} placeholder="Username" placeholderTextColor="#888" />
                     </View>
 
                     <View style={styles.inputWrapper}>
-                        <Entypo name="email" size={18} color="#888" style={styles.icon} />
+                        <Email />
                         <TextInput style={styles.input} placeholder="Enter Email" placeholderTextColor="#888" keyboardType="email-address" />
                     </View>
 
                     <View style={styles.inputWrapper}>
-                        <Feather name="phone" size={18} color="#888" style={styles.icon} />
+                        <Entypo name="phone" size={18} color="#888" style={styles.icon} />
                         <TextInput style={styles.input} placeholder="Phone (Optional)" placeholderTextColor="#888" keyboardType="phone-pad" />
                     </View>
                 </View>
@@ -171,13 +174,13 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         alignItems: 'center',
         flexGrow: 1,
-        alignSelf:"flex-end",
-        verticalAlign:"bottom"
+        alignSelf: "flex-end",
+        verticalAlign: "bottom"
     },
     saveText: {
         color: '#fff',
         fontSize: 16,
         fontWeight: '600',
     },
-    
+
 });

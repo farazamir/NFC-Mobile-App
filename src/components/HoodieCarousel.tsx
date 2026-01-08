@@ -8,6 +8,7 @@ import {
   StyleSheet,
   NativeSyntheticEvent,
   NativeScrollEvent,
+  Image
 } from 'react-native';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import TickLogo from '../../assets/images/tick-gray.svg'
@@ -22,7 +23,7 @@ const SCREEN_WIDTH = Dimensions.get('window').width;
 const CARD_WIDTH = SCREEN_WIDTH * 0.48; // 48% to match side-by-side tile
 const IMAGE_WIDTH = CARD_WIDTH - 40;
 
-export default function HoodieCarousel() {
+export default function HoodieCarousel({ productData, onImageChange }: { productData: any, onImageChange: (item: any) => void }) {
   const [index, setIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
 
@@ -30,6 +31,7 @@ export default function HoodieCarousel() {
     const offsetX = event.nativeEvent.contentOffset.x;
     const currentIndex = Math.round(offsetX / CARD_WIDTH);
     setIndex(currentIndex);
+    onImageChange(productData[currentIndex]); // Notify parent of current image
   };
 
   return (
@@ -48,7 +50,7 @@ export default function HoodieCarousel() {
       {/* FlatList carousel */}
       <FlatList
         ref={flatListRef}
-        data={IMAGES}
+        data={productData}
         horizontal
         pagingEnabled
         bounces={false}
@@ -56,19 +58,22 @@ export default function HoodieCarousel() {
         snapToInterval={CARD_WIDTH}
         snapToAlignment="center"
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(_, i) => i.toString()}
+        keyExtractor={(item) => item.uuid}
         onScroll={handleScroll}
         scrollEventThrottle={16}
         renderItem={({ item }) => (
           <View style={styles.svgContainer}>
-            {item}
+            <Image
+              source={{ uri: item.image }}
+              style={{ width: IMAGE_WIDTH, height: IMAGE_WIDTH, resizeMode: 'contain' }}
+            />
           </View>
         )}
       />
 
       {/* Page indicators */}
       <View style={styles.indicators}>
-        {IMAGES.map((_, i) => (
+        {productData.map((_, i) => (
           <View
             key={i}
             style={[
@@ -94,17 +99,17 @@ const styles = StyleSheet.create({
   topRightIcon: {
     position: 'absolute',
     top: 10,
-    right:10,
+    right: 10,
     zIndex: 1,
-    backgroundColor:"#fff",
-    borderRadius:25,
-    padding:5
+    backgroundColor: "#fff",
+    borderRadius: 25,
+    padding: 5
   },
   statusRow: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 10,
-    gap:10
+    gap: 10
   },
   activeDot: {
     width: 10,

@@ -8,11 +8,11 @@ import { Feather, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 
 // Import screens
-import WelcomeScreen from "./screens/WelcomeScreen";
-import HomeScreen from "./screens/HomeScreen";
-import InventoryScreen from "./screens/InventoryScreen";
-import TransferScreen from "./screens/TransferScreen";
-import AccountScreen from "./screens/AccountScreen";
+import WelcomeScreen from "./src/screens/WelcomeScreen";
+import HomeScreen from "./src/screens/HomeScreen";
+import InventoryScreen from "./src/screens/InventoryScreen";
+import TransferScreen from "./src/screens/TransferScreen";
+import AccountScreen from "./src/screens/AccountScreen";
 import LogoIcon from './assets/images/logo.svg';
 import LogoGreen from './assets/images/logo-green.svg';
 import DashboardIcon from './assets/images/dashboard.svg';
@@ -21,9 +21,9 @@ import TransferIcon from './assets/images/transfer.svg'
 import TransferGreen from './assets/images/transfer-green.svg'
 import AccountIcon from './assets/images/account.svg'
 import AccountGreen from './assets/images/account-green.svg'
-import SettingsScreen from './screens/components/SettingsScreen';
-import EditProfileScreen from './screens/components/EditProfileScreen';
-import NotificationsScreen from './screens/components/Notification';
+import SettingsScreen from './src/components/SettingsScreen';
+import EditProfileScreen from './src/components/EditProfileScreen';
+import NotificationsScreen from './src/components/Notification';
 const Stack = createNativeStackNavigator();
 const HomeStack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();

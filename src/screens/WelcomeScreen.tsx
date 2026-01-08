@@ -14,6 +14,7 @@ import { StatusBar } from 'expo-status-bar';
 import { AntDesign, Entypo } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 
 export default function WelcomeScreen() {
   const navigation = useNavigation();
@@ -34,7 +35,7 @@ export default function WelcomeScreen() {
       <ScrollView contentContainerStyle={styles.scrollContainer}>
 
 
-        <Image source={require("../assets/images/welcome.png")} />
+        <Image source={require("../../assets/images/welcome.png")} />
 
         {/* Code snippet */}
         <View style={styles.codeContainer}>
@@ -46,16 +47,16 @@ export default function WelcomeScreen() {
         {/* Sign-in buttons */}
         <View style={styles.signInContainer}>
           <TouchableOpacity style={styles.signInButton} onPress={() => handleSignIn('Apple')}>
-            <AntDesign name="apple1" size={18} color="#fff" />
+            <AntDesign name="apple1" size={24} color="#fff" />
             <Text style={styles.signInText}>Continue with Apple</Text>
           </TouchableOpacity>
 
           <View style={styles.altButtons}>
             <TouchableOpacity style={styles.altButton} onPress={() => handleSignIn('Google')}>
-              <AntDesign name="google" size={20} color="black" />
+              <AntDesign name="google" size={24} color="black" />
             </TouchableOpacity>
             <TouchableOpacity style={styles.altButton} onPress={() => handleSignIn('X')}>
-              <AntDesign name="twitter" size={20} color="black" />
+              <FontAwesome6 name="x-twitter" size={24} color="black" />
             </TouchableOpacity>
           </View>
         </View>
@@ -122,7 +123,7 @@ const styles = StyleSheet.create({
   altButton: {
     flex: 1,
     backgroundColor: '#fff',
-    paddingVertical: 18,
+    paddingVertical: 12,
     borderRadius: 12,
     alignItems: 'center',
   },

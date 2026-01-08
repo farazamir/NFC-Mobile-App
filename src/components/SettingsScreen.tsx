@@ -13,6 +13,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Entypo, Feather, FontAwesome, Ionicons, MaterialIcons } from '@expo/vector-icons';
 import BottomCenterModal from './DialogBox';
 import LanguageSelector from './LanguageSelector';
+import Language from '../../assets/images/language.svg'
+import Notificaiton from '../../assets/images/notificaiton.svg'
+import RecoverPin from '../../assets/images/recover-pin.svg'
+import Terms from '../../assets/images/terms.svg'
+import Privacy from '../../assets/images/privacy_policy.svg'
+import About from '../../assets/images/about.svg'
+import Email from '../../assets/images/email.svg'
 
 export default function SettingsScreen() {
     const [notificationsEnabled, setNotificationsEnabled] = useState(true);
@@ -32,14 +39,14 @@ export default function SettingsScreen() {
                 {/* Setting options */}
                 <View style={styles.card}>
                     <TouchableOpacity style={styles.row} onPress={() => setShowLanguage(true)}>
-                        <Entypo name="language" size={18} color="#ccc" />
+                        <Language />
                         <Text style={styles.rowText}>Languages</Text>
                     </TouchableOpacity>
                 </View>
 
                 <View style={styles.card}>
                     <View style={styles.row}>
-                        <Feather name="bell" size={18} color="#ccc" />
+                        <Notificaiton />
                         <Text style={styles.rowText}>Notifications</Text>
                         <View style={{ flex: 1 }} />
                         <Switch
@@ -53,7 +60,7 @@ export default function SettingsScreen() {
 
                 <View style={styles.card}>
                     <TouchableOpacity style={styles.row} onPress={() => setShowModal(true)}>
-                        <FontAwesome name="lock" size={18} color="#ccc" />
+                        <RecoverPin />
                         <Text style={styles.rowText}>Recover My PIN</Text>
                     </TouchableOpacity>
                 </View>
@@ -63,7 +70,7 @@ export default function SettingsScreen() {
                     style={styles.linkRow}
                     onPress={() => Linking.openURL('https://vlore.com/terms')}
                 >
-                    <MaterialIcons name="article" size={18} color="#ccc" />
+                    <Terms />
                     <Text style={styles.linkText}>Terms & Conditions</Text>
                     <Entypo name="code" size={16} color="#777" />
                 </TouchableOpacity>
@@ -72,13 +79,13 @@ export default function SettingsScreen() {
                     style={styles.linkRow}
                     onPress={() => Linking.openURL('https://vlore.com/privacy')}
                 >
-                    <Feather name="user" size={18} color="#ccc" />
+                    <Privacy />
                     <Text style={styles.linkText}>Privacy Policies</Text>
                     <Entypo name="code" size={16} color="#777" />
                 </TouchableOpacity>
 
                 <View style={styles.linkRow}>
-                    <Entypo name="info" size={18} color="#ccc" />
+                    <About />
                     <Text style={styles.linkText}>About App</Text>
                     <Text style={styles.version}>v1.0.9</Text>
                 </View>
@@ -90,7 +97,7 @@ export default function SettingsScreen() {
                     <Text style={styles.label}>Enter your register email for the PIN.</Text>
 
                     <View style={styles.inputWrapper}>
-                        <Ionicons name="mail" size={18} color="#aaa" style={{ marginRight: 8 }} />
+                        <Email />
                         <TextInput placeholder="Enter Email" placeholderTextColor="#aaa" style={styles.input} />
                     </View>
                     <View style={styles.pinActionsButton}>
