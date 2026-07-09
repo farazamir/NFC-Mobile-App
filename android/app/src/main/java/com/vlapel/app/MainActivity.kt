@@ -1,4 +1,4 @@
-package com.vlapel.app
+package com.nfc.app
 
 import android.os.Build
 import android.os.Bundle

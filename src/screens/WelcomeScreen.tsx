@@ -25,7 +25,7 @@ export default function WelcomeScreen() {
   };
 
   const handleTermsPress = () => {
-    Linking.openURL('https://vlore.com/terms');
+    Linking.openURL('https://nfc.com/terms');
   };
 
   return (
@@ -64,7 +64,7 @@ export default function WelcomeScreen() {
         {/* Terms */}
         <View style={styles.termsContainer}>
           <Text style={styles.termsText}>
-            By continuing, you agree to vlore’s{' '}
+            By continuing, you agree to nfc’s{' '}
             <Text style={styles.termsLink} onPress={handleTermsPress}>Terms of Use</Text>
           </Text>
         </View>

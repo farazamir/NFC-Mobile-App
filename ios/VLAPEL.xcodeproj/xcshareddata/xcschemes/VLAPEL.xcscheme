@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "VLAPEL.app"
-               BlueprintName = "VLAPEL"
-               ReferencedContainer = "container:VLAPEL.xcodeproj">
+               BuildableName = "nfc.app"
+               BlueprintName = "nfc"
+               ReferencedContainer = "container:nfc.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "VLAPELTests.xctest"
-               BlueprintName = "VLAPELTests"
-               ReferencedContainer = "container:VLAPEL.xcodeproj">
+               BuildableName = "nfcTests.xctest"
+               BlueprintName = "nfcTests"
+               ReferencedContainer = "container:nfc.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "VLAPEL.app"
-            BlueprintName = "VLAPEL"
-            ReferencedContainer = "container:VLAPEL.xcodeproj">
+            BuildableName = "nfc.app"
+            BlueprintName = "nfc"
+            ReferencedContainer = "container:nfc.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "VLAPEL.app"
-            BlueprintName = "VLAPEL"
-            ReferencedContainer = "container:VLAPEL.xcodeproj">
+            BuildableName = "nfc.app"
+            BlueprintName = "nfc"
+            ReferencedContainer = "container:nfc.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

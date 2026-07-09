@@ -26,3 +26,4 @@ node_modules/.bin
 
 expo-env.d.ts
 # @end expo-cli
+/src/util/firebase.js

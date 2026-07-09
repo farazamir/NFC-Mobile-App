@@ -160,7 +160,7 @@ export default function InventoryScreen() {
               <Text style={styles.sectionTitle}>About Product</Text>
 
               <Text style={styles.description}>
-                Introducing “Portal 01” — the first hoodie from VLORE’s new era, where digital and physical realities converge.
+                Introducing “Portal 01” — the first hoodie from nfc’s new era, where digital and physical realities converge.
               </Text>
               <Text style={styles.description}>
                 Crafted from ultra-soft organic cotton blended with recycled polyester, its fabric feels both premium and eco-friendly. A pixelated vortex design, inspired by glitch art, sits at the heart, surrounded by bold, asymmetric digital flames.
@@ -171,7 +171,7 @@ export default function InventoryScreen() {
               </Text>
 
               <Text style={styles.description}>
-                Only 100 units exist, each numbered and authenticated, unlocking access to exclusive AR experiences and secret community events. “Portal 01” isn’t just apparel—it’s a wearable key to the VLORE universe, blending high fashion, technology, and storytelling.
+                Only 100 units exist, each numbered and authenticated, unlocking access to exclusive AR experiences and secret community events. “Portal 01” isn’t just apparel—it’s a wearable key to the nfc universe, blending high fashion, technology, and storytelling.
               </Text>
             </ScrollView>
 

@@ -1,4 +1,4 @@
-package com.vlapel.app
+package com.nfc.app
 
 import android.app.Application
 import android.content.res.Configuration

@@ -68,7 +68,7 @@ export default function SettingsScreen() {
                 {/* Links */}
                 <TouchableOpacity
                     style={styles.linkRow}
-                    onPress={() => Linking.openURL('https://vlore.com/terms')}
+                    onPress={() => Linking.openURL('https://nfc.com/terms')}
                 >
                     <Terms />
                     <Text style={styles.linkText}>Terms & Conditions</Text>
@@ -77,7 +77,7 @@ export default function SettingsScreen() {
 
                 <TouchableOpacity
                     style={styles.linkRow}
-                    onPress={() => Linking.openURL('https://vlore.com/privacy')}
+                    onPress={() => Linking.openURL('https://nfc.com/privacy')}
                 >
                     <Privacy />
                     <Text style={styles.linkText}>Privacy Policies</Text>

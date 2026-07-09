@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "VLAPEL",
-    "slug": "vlapel",
+    "name": "nfc",
+    "slug": "nfc",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/v-lapel.png",
-    "scheme": "vlapel",
+    "scheme": "nfc",
     "userInterfaceStyle": "dark",
     "splash": {
       "resizeMode": "contain",
@@ -13,9 +13,9 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.vlapel.app",
+      "bundleIdentifier": "com.nfc.app",
       "infoPlist": {
-        "NFCReaderUsageDescription": "Allow VLAPEL to use NFC to scan and verify your products.",
+        "NFCReaderUsageDescription": "Allow nfc to use NFC to scan and verify your products.",
         "ITSAppUsesNonExemptEncryption": false
       },
       "entitlements": {
@@ -33,7 +33,7 @@
         "backgroundColor": "#000000"
       },
       "permissions": ["android.permission.NFC", "android.permission.INTERNET"],
-      "package": "com.vlapel.app"
+      "package": "com.nfc.app"
     },
     "web": {
       "bundler": "metro",
@@ -64,7 +64,6 @@
       "eas": {
         "projectId": "96b379be-ff2d-405a-99ec-2722faa03aba"
       }
-    },
-    "owner": "cybernef"
+    }
   }
 }
